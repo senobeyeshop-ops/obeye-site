@@ -1,0 +1,672 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>OBEYE – Organisation pour le Bien-être des Yoffois et de leur Environnement</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --vert: #1A6B3C;
+  --vert-mid: #2E8B57;
+  --vert-clair: #D4EDDA;
+  --or: #C8A415;
+  --or-clair: #FFF8DC;
+  --bg: #FAFAF8;
+  --fg: #1A1A1A;
+  --muted: #555;
+  --card-bg: #fff;
+  --border: #e2e8e2;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1a14; --fg: #e8f0eb; --muted: #9db3a3;
+    --card-bg: #172212; --border: #2a3d2e;
+    --vert-clair: #1a3a24; --or-clair: #2a2410;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1a14; --fg: #e8f0eb; --muted: #9db3a3;
+  --card-bg: #172212; --border: #2a3d2e;
+  --vert-clair: #1a3a24; --or-clair: #2a2410;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--fg);
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:16px;line-height:1.6;
+}
+img{max-width:100%}
+
+/* NAV */
+nav{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:100;
+  background:var(--vert);
+  padding:0 max(16px,env(safe-area-inset-left,0px));
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:64px;gap:16px;
+}
+body::before{
+  content:"";position:fixed;inset:0 0 auto;
+  height:env(safe-area-inset-top,0px);
+  background:var(--vert);z-index:101;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--or)}
+.nav-logo span{color:#fff;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;letter-spacing:.02em}
+.nav-links{display:flex;gap:4px;list-style:none;flex-wrap:wrap}
+.nav-links a{
+  color:#fff;text-decoration:none;padding:6px 12px;border-radius:4px;
+  font-size:.85rem;font-weight:500;transition:background .2s;
+  white-space:nowrap;
+}
+.nav-links a:hover{background:rgba(255,255,255,.18)}
+.nav-cta{
+  background:var(--or);color:#fff!important;border-radius:6px!important;
+  padding:8px 14px!important;font-weight:600!important;
+}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px}
+.hamburger span{display:block;width:22px;height:2px;background:#fff;margin:4px 0;transition:.3s}
+.mobile-menu{display:none;position:fixed;inset:64px 0 0;background:var(--vert);z-index:99;padding:20px;overflow-y:auto}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;color:#fff;text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:1rem}
+@media(max-width:720px){
+  .nav-links{display:none}
+  .hamburger{display:block}
+}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,var(--vert) 0%,#0d4225 60%,#0a3020 100%);
+  padding:80px max(16px,env(safe-area-inset-left,0px));
+  text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 70% 30%,rgba(200,164,21,.18) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-logo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--or);margin-bottom:24px;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.hero h1{
+  font-family:'Playfair Display',serif;color:#fff;
+  font-size:clamp(2rem,5vw,3.4rem);font-weight:900;
+  line-height:1.15;text-wrap:balance;margin-bottom:12px;
+}
+.hero h1 span{color:var(--or)}
+.hero-slogan{
+  color:rgba(255,255,255,.85);font-size:clamp(1rem,2.5vw,1.3rem);
+  margin-bottom:8px;font-style:italic;
+}
+.hero-sub{color:rgba(255,255,255,.65);font-size:.95rem;margin-bottom:36px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  background:var(--or);color:#fff;padding:14px 28px;
+  border-radius:8px;text-decoration:none;font-weight:600;font-size:1rem;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 4px 16px rgba(200,164,21,.35);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(200,164,21,.5)}
+.btn-secondary{
+  background:transparent;color:#fff;padding:14px 28px;
+  border-radius:8px;text-decoration:none;font-weight:600;font-size:1rem;
+  border:2px solid rgba(255,255,255,.5);transition:.2s;
+}
+.btn-secondary:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.stats-bar{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:1px;background:rgba(255,255,255,.1);
+  margin-top:60px;border-top:1px solid rgba(255,255,255,.15);
+}
+.stat{padding:24px 16px;text-align:center}
+.stat-num{font-family:'Playfair Display',serif;color:var(--or);font-size:2rem;font-weight:900}
+.stat-lbl{color:rgba(255,255,255,.75);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+
+/* SECTIONS */
+section{padding:72px max(16px,env(safe-area-inset-left,0px))}
+.section-label{
+  color:var(--vert);font-weight:600;font-size:.8rem;
+  text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;
+}
+.section-title{
+  font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3.5vw,2.4rem);
+  font-weight:700;text-wrap:balance;margin-bottom:12px;
+}
+.section-sub{color:var(--muted);max-width:600px;margin-bottom:48px;line-height:1.65}
+.section-inner{max-width:1100px;margin:0 auto}
+
+/* PROGRAMME */
+#programme{background:var(--bg)}
+.axes-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:20px;
+}
+.axe-card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:16px;padding:28px;transition:transform .2s,box-shadow .2s;
+  border-top:4px solid var(--vert);
+}
+.axe-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(26,107,60,.12)}
+.axe-icon{font-size:2.4rem;margin-bottom:12px}
+.axe-num{
+  font-size:.75rem;font-weight:600;color:var(--or);
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;
+}
+.axe-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:10px;color:var(--vert)}
+.axe-desc{color:var(--muted);font-size:.9rem;line-height:1.65}
+.axe-items{list-style:none;margin-top:14px}
+.axe-items li{padding:4px 0;font-size:.88rem;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.axe-items li::before{content:"✦";color:var(--or);flex-shrink:0;font-size:.7rem;margin-top:4px}
+
+/* ACTUALITÉS */
+#actualites{background:var(--vert-clair)}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.news-card{
+  background:var(--card-bg);border-radius:16px;overflow:hidden;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s;
+}
+.news-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.news-img{
+  height:160px;background:linear-gradient(135deg,var(--vert) 0%,var(--vert-mid) 100%);
+  display:flex;align-items:center;justify-content:center;font-size:3rem;
+}
+.news-body{padding:20px}
+.news-cat{
+  font-size:.72rem;font-weight:600;color:var(--or);
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;
+}
+.news-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:8px;line-height:1.3}
+.news-excerpt{color:var(--muted);font-size:.87rem;line-height:1.6;margin-bottom:14px}
+.news-meta{display:flex;align-items:center;justify-content:space-between}
+.news-date{color:var(--muted);font-size:.78rem}
+.news-link{color:var(--vert);font-size:.82rem;font-weight:600;text-decoration:none}
+.news-link:hover{text-decoration:underline}
+
+/* DONS */
+#dons{background:var(--bg)}
+.dons-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+@media(max-width:700px){.dons-layout{grid-template-columns:1fr}}
+.dons-info h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:12px;color:var(--vert)}
+.dons-info p{color:var(--muted);line-height:1.7;margin-bottom:16px}
+.impact-list{list-style:none;margin-top:20px}
+.impact-list li{
+  display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);
+  align-items:flex-start;font-size:.9rem;
+}
+.impact-list li:last-child{border:none}
+.impact-icon{font-size:1.4rem;flex-shrink:0}
+.form-box{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;padding:32px}
+.amounts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.amt-btn{
+  padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.95rem;
+  border:2px solid var(--border);background:transparent;color:var(--fg);transition:.2s;
+}
+.amt-btn.active,.amt-btn:hover{border-color:var(--vert);background:var(--vert-clair);color:var(--vert)}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:11px 14px;border:1.5px solid var(--border);
+  border-radius:8px;background:var(--bg);color:var(--fg);font-size:.95rem;
+  font-family:inherit;transition:border-color .2s;outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--vert)}
+.btn-submit{
+  width:100%;padding:14px;background:var(--vert);color:#fff;
+  border:none;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;
+  font-family:inherit;transition:.2s;margin-top:6px;
+}
+.btn-submit:hover{background:var(--vert-mid);transform:translateY(-1px)}
+
+/* ADHÉSION */
+#adhesion{background:var(--or-clair)}
+.adhesion-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:start}
+@media(max-width:700px){.adhesion-grid{grid-template-columns:1fr}}
+.types-membres{display:flex;flex-direction:column;gap:14px}
+.type-card{
+  background:var(--card-bg);border:1.5px solid var(--border);border-radius:14px;
+  padding:20px;cursor:pointer;transition:.2s;border-left:4px solid var(--vert);
+}
+.type-card.selected,.type-card:hover{border-color:var(--or);background:var(--or-clair)}
+.type-name{font-weight:700;font-size:1rem;color:var(--vert);margin-bottom:4px}
+.type-desc{font-size:.85rem;color:var(--muted)}
+.type-price{font-size:.8rem;color:var(--or);font-weight:600;margin-top:4px}
+.adhesion-form{background:var(--card-bg);border-radius:20px;padding:32px;border:1px solid var(--border)}
+.adhesion-form h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:20px;color:var(--vert)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:500px){.form-row{grid-template-columns:1fr}}
+.checkbox-group{display:flex;align-items:flex-start;gap:10px;padding:12px 0}
+.checkbox-group input{width:18px;height:18px;accent-color:var(--vert);flex-shrink:0;margin-top:2px}
+.checkbox-group label{font-size:.87rem;color:var(--muted);cursor:pointer}
+
+/* FOOTER */
+footer{
+  background:var(--vert);color:rgba(255,255,255,.8);
+  padding:48px max(16px,env(safe-area-inset-left,0px)) 80px;
+}
+.footer-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:32px;margin-bottom:48px;
+}
+.footer-brand .nav-logo{margin-bottom:14px}
+.footer-brand p{font-size:.87rem;line-height:1.65;max-width:260px}
+.footer-col h4{color:#fff;font-weight:700;margin-bottom:14px;font-size:.95rem;letter-spacing:.04em}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:8px}
+.footer-col ul li a{color:rgba(255,255,255,.75);text-decoration:none;font-size:.88rem;transition:.2s}
+.footer-col ul li a:hover{color:#fff}
+.footer-col address{font-style:normal;font-size:.88rem;line-height:1.7}
+.footer-bottom{
+  max-width:1100px;margin:0 auto;
+  border-top:1px solid rgba(255,255,255,.18);padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  font-size:.8rem;
+}
+.footer-bottom span{color:rgba(255,255,255,.55)}
+
+/* SUCCESS MSG */
+.success-msg{
+  display:none;background:var(--vert-clair);border:1.5px solid var(--vert);
+  color:var(--vert);border-radius:10px;padding:16px;margin-top:14px;font-size:.9rem;
+}
+.success-msg.show{display:block}
+</style>
+
+<nav>
+  <a class="nav-logo" href="#accueil">
+    <img id="navLogo" src="" alt="OBEYE Logo">
+    <span>O.B.E.Y.E</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#programme">Programme</a></li>
+    <li><a href="#actualites">Actualités</a></li>
+    <li><a href="#dons">Faire un Don</a></li>
+    <li><a href="#adhesion" class="nav-cta">Rejoindre</a></li>
+  </ul>
+  <button class="hamburger" id="menuBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#programme" onclick="closeMobile()">📋 Notre Programme</a>
+  <a href="#actualites" onclick="closeMobile()">📰 Actualités</a>
+  <a href="#dons" onclick="closeMobile()">💚 Faire un Don</a>
+  <a href="#adhesion" onclick="closeMobile()">🤝 Rejoindre OBEYE</a>
+</div>
+
+<section class="hero" id="accueil">
+  <img class="hero-logo" id="heroLogo" src="" alt="Logo OBEYE">
+  <h1>Pour <span>Yoff</span>,<br>pour Demain</h1>
+  <p class="hero-slogan">"Yoff Ak Sa Bopp !" — Yoff se prend en main</p>
+  <p class="hero-sub">Organisation pour le Bien-être des Yoffois et de leur Environnement</p>
+  <div class="hero-btns">
+    <a href="#programme" class="btn-primary">Découvrir notre programme</a>
+    <a href="#adhesion" class="btn-secondary">Nous rejoindre</a>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Axes stratégiques</div></div>
+    <div class="stat"><div class="stat-num">60K+</div><div class="stat-lbl">Yoffois à servir</div></div>
+    <div class="stat"><div class="stat-num">2027</div><div class="stat-lbl">Élections municipales</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">Engagement citoyen</div></div>
+  </div>
+</section>
+
+<!-- PROGRAMME -->
+<section id="programme">
+  <div class="section-inner">
+    <div class="section-label">Notre Vision</div>
+    <h2 class="section-title">5 Axes pour transformer Yoff</h2>
+    <p class="section-sub">Un programme ancré dans les réalités de notre commune, construit pour les Yoffois par des Yoffois, guidé par les principes du développement durable.</p>
+    <div class="axes-grid">
+      <div class="axe-card">
+        <div class="axe-icon">🌊</div>
+        <div class="axe-num">Axe 1</div>
+        <div class="axe-title">Environnement & Littoral</div>
+        <p class="axe-desc">Protéger la mer et les côtes de Yoff, héritage sacré de la communauté Lébou, face à l'érosion côtière et aux pollutions.</p>
+        <ul class="axe-items">
+          <li>Lutte contre l'érosion côtière et les inondations</li>
+          <li>Reboisement et espaces verts communaux</li>
+          <li>Gestion intégrée des déchets ménagers</li>
+          <li>Préservation des sites sacrés et patrimoniaux</li>
+        </ul>
+      </div>
+      <div class="axe-card">
+        <div class="axe-icon">💼</div>
+        <div class="axe-num">Axe 2</div>
+        <div class="axe-title">Économie & Emploi</div>
+        <p class="axe-desc">Booster l'économie locale, soutenir les artisans, pêcheurs et entrepreneurs de Yoff pour créer des emplois durables.</p>
+        <ul class="axe-items">
+          <li>Appui aux GPF et groupements de femmes</li>
+          <li>Modernisation de la filière pêche artisanale</li>
+          <li>Incubateur de startups et formations numériques</li>
+          <li>Tourisme durable et valorisation culturelle</li>
+        </ul>
+      </div>
+      <div class="axe-card">
+        <div class="axe-icon">📚</div>
+        <div class="axe-num">Axe 3</div>
+        <div class="axe-title">Éducation, Jeunesse & Culture</div>
+        <p class="axe-desc">Investir dans les jeunes Yoffois, valoriser leur culture Lébou et leur offrir les outils pour réussir au XXIe siècle.</p>
+        <ul class="axe-items">
+          <li>Réhabilitation des écoles et dotations scolaires</li>
+          <li>Maison des jeunes et centre culturel</li>
+          <li>Programmes parascolaires et sportifs</li>
+          <li>Bourses d'excellence communales</li>
+        </ul>
+      </div>
+      <div class="axe-card">
+        <div class="axe-icon">🏥</div>
+        <div class="axe-num">Axe 4</div>
+        <div class="axe-title">Santé & Action Sociale</div>
+        <p class="axe-desc">Garantir l'accès aux soins pour tous les Yoffois, avec une attention particulière aux femmes, enfants et personnes âgées.</p>
+        <ul class="axe-items">
+          <li>Renforcement du poste de santé de Yoff</li>
+          <li>Sensibilisation et prévention communautaire</li>
+          <li>Protection sociale des femmes et enfants</li>
+          <li>Accompagnement des personnes vulnérables</li>
+        </ul>
+      </div>
+      <div class="axe-card">
+        <div class="axe-icon">⚖️</div>
+        <div class="axe-num">Axe 5</div>
+        <div class="axe-title">Gouvernance Transparente</div>
+        <p class="axe-desc">Une mairie citoyenne, honnête et redevable, qui rend compte à la population et associe les habitants à chaque décision.</p>
+        <ul class="axe-items">
+          <li>Budget participatif annuel par quartier</li>
+          <li>Conseil municipal ouvert et accessible</li>
+          <li>Digitalisation des services communaux</li>
+          <li>Lutte contre la corruption et le clientélisme</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTUALITÉS -->
+<section id="actualites">
+  <div class="section-inner">
+    <div class="section-label">Restez Informés</div>
+    <h2 class="section-title">Actualités OBEYE</h2>
+    <p class="section-sub">Suivez les actions, événements et avancées de notre mouvement sur le terrain à Yoff.</p>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-img">🗳️</div>
+        <div class="news-body">
+          <div class="news-cat">Politique locale</div>
+          <h3 class="news-title">Locales 2027 : OBEYE maintient le cap malgré l'incertitude du calendrier</h3>
+          <p class="news-excerpt">Le délai légal de 90 jours pour la convocation du corps électoral avant janvier 2027 est écoulé sans qu'aucun décret présidentiel n'ait été signé — confirmant un report de fait des élections municipales. Les recours judiciaires pour forcer la fixation du scrutin ont été rejetés. Dans ce contexte, OBEYE poursuit sereinement la structuration de son programme et de son équipe à Yoff : notre commune mérite une candidature prête, quelle que soit la date retenue.</p>
+          <div class="news-meta"><span class="news-date">📅 3 déc. 2026</span><a class="news-link" href="#">Lire plus →</a></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img">🌊</div>
+        <div class="news-body">
+          <div class="news-cat">Environnement</div>
+          <h3 class="news-title">Érosion à Yoff : jusqu'à 2 m de côte perdus chaque année</h3>
+          <p class="news-excerpt">Les données scientifiques sont sans appel : notre littoral recule de 0,5 à 2 mètres par an, les déchets s'accumulent à Tonghor, et les eaux usées domestiques se déversent directement en mer. Yoff fait partie des zones côtières les plus vulnérables de Dakar. Face à cette urgence, le premier axe du programme d'OBEYE — protéger la mer et les plages, héritage sacré des Lébou — est plus que jamais une priorité d'action pour notre commune.</p>
+          <div class="news-meta"><span class="news-date">📅 3 déc. 2026</span><a class="news-link" href="#">Lire plus →</a></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img">💼</div>
+        <div class="news-body">
+          <div class="news-cat">Économie &amp; Emploi</div>
+          <h3 class="news-title">Politique nationale de l'Emploi 2026-2034 : Yoff doit en bénéficier</h3>
+          <p class="news-excerpt">Le gouvernement vise l'insertion de 35 000 jeunes diplômés par an dans le cadre de la Politique nationale de l'Emploi 2026-2034, avec une mission locale prévue dans chaque commune. Pour que nos jeunes Yoffois en profitent réellement, il faut une équipe municipale capable de négocier avec l'État, d'activer ces dispositifs et de les adapter aux réalités de notre territoire. C'est l'engagement concret d'OBEYE pour l'axe Économie &amp; Emploi de son programme.</p>
+          <div class="news-meta"><span class="news-date">📅 3 déc. 2026</span><a class="news-link" href="#">Lire plus →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONS -->
+<section id="dons">
+  <div class="section-inner">
+    <div class="section-label">Soutenez OBEYE</div>
+    <h2 class="section-title">Faire un Don</h2>
+    <p class="section-sub">Votre contribution finance concrètement nos actions sur le terrain à Yoff. Chaque franc CFA compte.</p>
+    <div class="dons-layout">
+      <div class="dons-info">
+        <h3>Votre don, notre impact</h3>
+        <p>OBEYE est un mouvement citoyen financé par et pour les Yoffois. Vos dons permettent de mener des actions concrètes sur le terrain, indépendamment de tout intérêt partisan.</p>
+        <ul class="impact-list">
+          <li><span class="impact-icon">🌿</span><div><strong>5 000 F CFA</strong> — finance un arbre planté et entretenu dans les quartiers de Yoff</div></li>
+          <li><span class="impact-icon">📖</span><div><strong>10 000 F CFA</strong> — un kit scolaire complet pour un enfant de la commune</div></li>
+          <li><span class="impact-icon">🏥</span><div><strong>25 000 F CFA</strong> — une journée de consultation médicale gratuite pour 10 familles</div></li>
+          <li><span class="impact-icon">💡</span><div><strong>50 000 F CFA</strong> — l'équipement d'un point de réunion communautaire</div></li>
+        </ul>
+      </div>
+      <div class="form-box">
+        <div class="section-label" style="margin-bottom:12px">Montant de votre don</div>
+        <div class="amounts" id="amountBtns">
+          <button class="amt-btn" onclick="selectAmt(5000,this)">5 000 F</button>
+          <button class="amt-btn active" onclick="selectAmt(10000,this)">10 000 F</button>
+          <button class="amt-btn" onclick="selectAmt(25000,this)">25 000 F</button>
+          <button class="amt-btn" onclick="selectAmt(50000,this)">50 000 F</button>
+        </div>
+        <div class="form-group">
+          <label>Ou saisir un montant libre (F CFA)</label>
+          <input type="number" id="customAmt" placeholder="Ex: 15000" min="1000" oninput="clearActive()">
+        </div>
+        <div class="form-group"><label>Prénom & Nom</label><input type="text" placeholder="Amadou Diallo"></div>
+        <div class="form-group"><label>Téléphone (Wave / Orange Money)</label><input type="tel" placeholder="+221 77 000 00 00"></div>
+        <div class="form-group"><label>Email (optionnel)</label><input type="email" placeholder="email@exemple.com"></div>
+        <div class="form-group">
+          <label>Mode de paiement</label>
+          <select>
+            <option>Wave</option>
+            <option>Orange Money</option>
+            <option>Free Money</option>
+            <option>Virement bancaire</option>
+            <option>Espèces (au siège OBEYE)</option>
+          </select>
+        </div>
+        <button class="btn-submit" onclick="submitDon()">💚 Confirmer mon don</button>
+        <div class="success-msg" id="donMsg">✅ Merci pour votre soutien ! Notre équipe vous contactera sous 24h pour finaliser votre don. Ensemble, nous bâtirons un Yoff meilleur.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADHÉSION -->
+<section id="adhesion">
+  <div class="section-inner">
+    <div class="section-label">Rejoignez le Mouvement</div>
+    <h2 class="section-title">Formulaire d'Adhésion</h2>
+    <p class="section-sub">Devenez membre actif d'OBEYE et participez à la transformation de votre commune. Adhésion physique ou numérique.</p>
+    <div class="adhesion-grid">
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:16px;color:var(--vert)">Types de membres</h3>
+        <div class="types-membres">
+          <div class="type-card selected" onclick="selectType(this,'Membre Sympathisant')">
+            <div class="type-name">🌱 Membre Sympathisant</div>
+            <div class="type-desc">Soutien moral et partage de nos actions. Accès aux informations du mouvement.</div>
+            <div class="type-price">Cotisation libre</div>
+          </div>
+          <div class="type-card" onclick="selectType(this,'Membre Actif')">
+            <div class="type-name">⚡ Membre Actif</div>
+            <div class="type-desc">Participation aux activités, vote en assemblée générale. Carte de membre officielle.</div>
+            <div class="type-price">2 000 F CFA / an</div>
+          </div>
+          <div class="type-card" onclick="selectType(this,'Membre Fondateur')">
+            <div class="type-name">🏆 Membre Fondateur</div>
+            <div class="type-desc">Pionniers du mouvement. Siège consultatif, accès aux instances de décision.</div>
+            <div class="type-price">10 000 F CFA / an</div>
+          </div>
+          <div class="type-card" onclick="selectType(this,'Membre Bienfaiteur')">
+            <div class="type-name">💎 Membre Bienfaiteur</div>
+            <div class="type-desc">Soutien financier majeur. Partenaire stratégique d'OBEYE. Reconnaissance publique.</div>
+            <div class="type-price">50 000 F CFA / an</div>
+          </div>
+        </div>
+      </div>
+      <div class="adhesion-form">
+        <h3>Votre inscription</h3>
+        <input type="hidden" id="memberType" value="Membre Sympathisant">
+        <div class="form-row">
+          <div class="form-group"><label>Prénom *</label><input type="text" id="adh-prenom" placeholder="Fatou" required></div>
+          <div class="form-group"><label>Nom *</label><input type="text" id="adh-nom" placeholder="Diop" required></div>
+        </div>
+        <div class="form-group"><label>Date de naissance</label><input type="date" id="adh-ddn"></div>
+        <div class="form-group"><label>Téléphone *</label><input type="tel" id="adh-tel" placeholder="+221 77 000 00 00" required></div>
+        <div class="form-group"><label>Email</label><input type="email" id="adh-email" placeholder="email@exemple.com"></div>
+        <div class="form-group">
+          <label>Quartier de résidence à Yoff *</label>
+          <select id="adh-quartier">
+            <option value="">— Sélectionnez —</option>
+            <optgroup label="Quartiers historiques et villageois">
+              <option>Tonghor / Virage</option>
+              <option>Ngaparou</option>
+              <option>Ndénatte</option>
+              <option>Dagoudane</option>
+              <option>Ndeungagne</option>
+              <option>Mbenguéne</option>
+              <option>Ndioufféne</option>
+              <option>Guintha</option>
+              <option>Toundoup Rya</option>
+              <option>Biagui</option>
+            </optgroup>
+            <optgroup label="Quartiers résidentiels, cités et zones côtières">
+              <option>Layène / Sicap Layène</option>
+              <option>Océan (Yoff Warare)</option>
+              <option>Diamalaye / Djily Mbaye</option>
+              <option>Yoff BCEAO</option>
+              <option>Nord-Foire</option>
+              <option>Ouest-Foire</option>
+              <option>Cité Aéroport</option>
+              <option>Cité Asecna</option>
+              <option>Apecsy 1</option>
+              <option>Apecsy 2 Est</option>
+              <option>Apecsy 2 Ouest</option>
+              <option>Apecsy 3</option>
+              <option>Apecsy Écologie</option>
+            </optgroup>
+            <option value="Autre">Autre quartier de Yoff</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Profession / Activité</label>
+          <input type="text" id="adh-prof" placeholder="Commerçant, enseignant, pêcheur...">
+        </div>
+        <div class="form-group">
+          <label>Compétences à mettre au service d'OBEYE</label>
+          <textarea id="adh-skills" rows="2" placeholder="Communication, droit, santé, informatique..." style="resize:vertical"></textarea>
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="adh-charte">
+          <label for="adh-charte">J'adhère aux valeurs d'OBEYE : intégrité, service communautaire, développement durable et participation citoyenne.</label>
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="adh-physique">
+          <label for="adh-physique">Je souhaite également une carte de membre physique (retrait au siège OBEYE à Yoff)</label>
+        </div>
+        <button class="btn-submit" onclick="submitAdhesion()">🤝 Valider mon adhésion</button>
+        <div class="success-msg" id="adhMsg">✅ Votre demande d'adhésion a bien été enregistrée ! Bienvenue dans la famille OBEYE. Vous recevrez un SMS de confirmation sous 48h. Ensemble, construisons un Yoff meilleur !</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#accueil">
+        <img id="footerLogo" src="" alt="OBEYE" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--or)">
+        <span style="color:#fff;font-family:'Playfair Display',serif;font-weight:700">O.B.E.Y.E</span>
+      </a>
+      <p style="margin-top:12px">Organisation pour le Bien-être des Yoffois et de leur Environnement. <em>Yoff Ak Sa Bopp !</em></p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#programme">Notre Programme</a></li>
+        <li><a href="#actualites">Actualités</a></li>
+        <li><a href="#dons">Faire un Don</a></li>
+        <li><a href="#adhesion">Rejoindre OBEYE</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Nos 5 Axes</h4>
+      <ul>
+        <li><a href="#programme">Environnement & Littoral</a></li>
+        <li><a href="#programme">Économie & Emploi</a></li>
+        <li><a href="#programme">Éducation & Jeunesse</a></li>
+        <li><a href="#programme">Santé & Action Sociale</a></li>
+        <li><a href="#programme">Gouvernance Transparente</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <address>
+        📍 Commune de Yoff, Dakar<br>Sénégal<br><br>
+        📞 +221 71 117 26 16<br>
+        ✉️ infosobeye@gmail.com<br><br>
+        🌐 www.obeye.sn
+      </address>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2027 OBEYE – Tous droits réservés</span>
+    <span>Pour Yoff. Pour Demain. 💚</span>
+  </div>
+</footer>
+
+<script>
+// Inject logo
+(function(){
+  const SRC = "data:image/jpeg;base64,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zzzzzy0TS9w/w686/wAc88888888888889sc88888888888888888888888c3Tx/888888888888888888888Cf+Z/z08888888888888888883oAiG9ai08888888888888888nYz9jP5KhI8888888888888880j5d88889fjZ88888888888883DZv8888885h/8APPPPPPPPPPJNB2XPPPPPPPPLNl/PPPPPPK5RFlDLLbRdr4wRLovNfU8oAGnrolg/vow/1fqVgD2f16XXIBni/rKUAYPH6og/6FnxUrKaRTYEbJ9qMLwIfP8A4FVawMxtbw28NwAUvtesvQIk3/7QekdKK5nKiygFchfxz0qF/kgRJs0xCgmOTfjqpqwDElS4zUUWLD/COy5HSR5O0MoyH8pTzzzw7zzz7zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/xAA2EQABAwMCAQkGBgMBAAAAAAABAAIDBAUREiExEBMVMDI0QVFxFCAiQFJhJDM1QnKCBiNicP/aAAgBAgEBPwDqrrXmPEbSva4ANJd8XmrXcNTuaJz5FD5ZxIBV2qHGoejUO1K2VB9oYUw5a0/b5Z+7T6K8BzaiT1RJyrSHOqI1Fsxvp7uU5zsppyMlB+erL2ji4LnovrCErDweFkea/wAgoHHMjG5Rifq3acr/AB+geXiVzcAIDHuPGQh9itW6zkYTNz1Ms7YxvxUlRUybRtwjTVj+JRoqkIw1Me5ymVU0fmm1sco0SN2TLVQyP1jCihjibpa3A90yYOMJwJGdOFPUPj8FBO+QA5wgP+kzOffcTwCEDScu3Qa0cBykA8Qn0sUngprcRu1AyRHxCgr+Aemva4ZB9xzW8crtHYkp0IIGR4psLWEjGyAxuhw60pjiXOBKkgjkGCBlSUL2k6d00zxHxTK14XSH/K9slfs1ijje7d5QaQSAEW4aE3BcUWFAYHWkqmnJq3tJQHI6NjuIRpYT+1CkhH7U2NjeAWFhY2TWhvXynDCfsqOQmvcfM/M3CQR0z1bHaqoH7ocmflr5U4wwFWOIunJU9UyEbldKNUNbFIgQeHyk8wijc4qpkfU1G2+TsqSH2Sm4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";
+  document.getElementById('navLogo').src = SRC;
+  document.getElementById('heroLogo').src = SRC;
+  document.getElementById('footerLogo').src = SRC;
+})();
+
+// Mobile menu
+const btn = document.getElementById('menuBtn');
+const menu = document.getElementById('mobileMenu');
+btn.addEventListener('click', () => menu.classList.toggle('open'));
+function closeMobile(){ menu.classList.remove('open'); }
+
+// Don amounts
+let selectedAmt = 10000;
+function selectAmt(v, el){
+  selectedAmt = v;
+  document.querySelectorAll('.amt-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('customAmt').value = '';
+}
+function clearActive(){
+  document.querySelectorAll('.amt-btn').forEach(b=>b.classList.remove('active'));
+  selectedAmt = null;
+}
+function submitDon(){
+  const amt = selectedAmt || parseInt(document.getElementById('customAmt').value);
+  if(!amt || amt < 1000){ alert('Veuillez sélectionner ou saisir un montant (min. 1 000 F CFA).'); return; }
+  document.getElementById('donMsg').classList.add('show');
+}
+
+// Type de membre
+function selectType(el, type){
+  document.querySelectorAll('.type-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('memberType').value = type;
+}
+
+// Adhésion
+function submitAdhesion(){
+  const prenom = document.getElementById('adh-prenom').value.trim();
+  const nom = document.getElementById('adh-nom').value.trim();
+  const tel = document.getElementById('adh-tel').value.trim();
+  const quartier = document.getElementById('adh-quartier').value;
+  const charte = document.getElementById('adh-charte').checked;
+  if(!prenom || !nom){ alert('Veuillez indiquer votre prénom et nom.'); return; }
+  if(!tel){ alert('Veuillez indiquer votre numéro de téléphone.'); return; }
+  if(!quartier){ alert('Veuillez sélectionner votre quartier de résidence.'); return; }
+  if(!charte){ alert('Veuillez adhérer aux valeurs d\'OBEYE avant de vous inscrire.'); return; }
+  document.getElementById('adhMsg').classList.add('show');
+}
+</script>
+
+</body></html>
